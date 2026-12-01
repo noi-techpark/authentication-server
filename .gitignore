@@ -7,3 +7,5 @@
 
 # Project
 .env
+# Fetched by infrastructure/scripts/fetch-opendatahub-theme.sh
+/themes/opendatahub/

@@ -37,6 +37,10 @@ jobs:
           working-directory: registration-event-listener
           java-version: ${{ env.JAVA_VERSION }}
           build-command: mvn -B -U clean install
+      - name: Open Data Hub login theme
+        run: infrastructure/scripts/fetch-opendatahub-theme.sh
+        env:
+          OPENDATAHUB_PLATFORM_TOKEN: ${{ secrets.OPENDATAHUB_PLATFORM_TOKEN }}
       - name: Build images
         uses: noi-techpark/github-actions/docker-build@v2
 
@@ -82,6 +86,10 @@ jobs:
           working-directory: registration-event-listener
           java-version: ${{ env.JAVA_VERSION }}
           build-command: mvn -B -U clean install
+      - name: Open Data Hub login theme
+        run: infrastructure/scripts/fetch-opendatahub-theme.sh
+        env:
+          OPENDATAHUB_PLATFORM_TOKEN: ${{ secrets.OPENDATAHUB_PLATFORM_TOKEN }}
       - name: Build and push images
         uses: noi-techpark/github-actions/docker-build-and-push@v2
         with:
@@ -109,7 +117,8 @@ jobs:
   # in digital/db.
   deploy-test:
     runs-on: ubuntu-22.04
-    if: github.ref == 'refs/heads/main'
+    # feat/opendatahub-theme also deploys test while the Open Data Hub login theme is tried there.
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/opendatahub-theme'
     needs: test
     concurrency: deploy-test
     steps:
@@ -141,6 +150,10 @@ jobs:
           working-directory: registration-event-listener
           java-version: ${{ env.JAVA_VERSION }}
           build-command: mvn -B -U clean install
+      - name: Open Data Hub login theme
+        run: infrastructure/scripts/fetch-opendatahub-theme.sh
+        env:
+          OPENDATAHUB_PLATFORM_TOKEN: ${{ secrets.OPENDATAHUB_PLATFORM_TOKEN }}
       - name: Build and push images
         uses: noi-techpark/github-actions/docker-build-and-push@v2
         with:
@@ -198,6 +211,10 @@ jobs:
           working-directory: registration-event-listener
           java-version: ${{ env.JAVA_VERSION }}
           build-command: mvn -B -U clean install
+      - name: Open Data Hub login theme
+        run: infrastructure/scripts/fetch-opendatahub-theme.sh
+        env:
+          OPENDATAHUB_PLATFORM_TOKEN: ${{ secrets.OPENDATAHUB_PLATFORM_TOKEN }}
       - name: Build and push images
         uses: noi-techpark/github-actions/docker-build-and-push@v2
         with:
