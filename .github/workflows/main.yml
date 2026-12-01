@@ -39,8 +39,6 @@ jobs:
           build-command: mvn -B -U clean install
       - name: Open Data Hub login theme
         run: infrastructure/scripts/fetch-opendatahub-theme.sh
-        env:
-          OPENDATAHUB_PLATFORM_TOKEN: ${{ secrets.OPENDATAHUB_PLATFORM_TOKEN }}
       - name: Build images
         uses: noi-techpark/github-actions/docker-build@v2
 
@@ -88,8 +86,6 @@ jobs:
           build-command: mvn -B -U clean install
       - name: Open Data Hub login theme
         run: infrastructure/scripts/fetch-opendatahub-theme.sh
-        env:
-          OPENDATAHUB_PLATFORM_TOKEN: ${{ secrets.OPENDATAHUB_PLATFORM_TOKEN }}
       - name: Build and push images
         uses: noi-techpark/github-actions/docker-build-and-push@v2
         with:
@@ -152,8 +148,6 @@ jobs:
           build-command: mvn -B -U clean install
       - name: Open Data Hub login theme
         run: infrastructure/scripts/fetch-opendatahub-theme.sh
-        env:
-          OPENDATAHUB_PLATFORM_TOKEN: ${{ secrets.OPENDATAHUB_PLATFORM_TOKEN }}
       - name: Build and push images
         uses: noi-techpark/github-actions/docker-build-and-push@v2
         with:
@@ -213,8 +207,6 @@ jobs:
           build-command: mvn -B -U clean install
       - name: Open Data Hub login theme
         run: infrastructure/scripts/fetch-opendatahub-theme.sh
-        env:
-          OPENDATAHUB_PLATFORM_TOKEN: ${{ secrets.OPENDATAHUB_PLATFORM_TOKEN }}
       - name: Build and push images
         uses: noi-techpark/github-actions/docker-build-and-push@v2
         with:

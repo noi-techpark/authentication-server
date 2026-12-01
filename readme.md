@@ -106,8 +106,7 @@ All catched emails can be visited at [http://localhost:8025/](http://localhost:8
 maintained in [opendatahub-platform](https://github.com/noi-techpark/opendatahub-platform)
 (`deploy/keycloak-theme/opendatahub`) and not committed here: `themes/opendatahub.ref` pins the
 commit the image carries, and `infrastructure/scripts/fetch-opendatahub-theme.sh` places it in
-`themes/opendatahub` (CI with the secret `OPENDATAHUB_PLATFORM_TOKEN`, which must read that private
-repository; locally through `gh auth login`). Run the script before `docker compose up` or a build.
+`themes/opendatahub`. Run the script before `docker compose up` or a build.
 To take a newer theme, put that platform commit in `themes/opendatahub.ref`. A client uses the
 theme when its login theme is `opendatahub` (client settings), or every client when the realm's is.
 
