@@ -5,7 +5,7 @@
 package it.bz.noi.keycloak.registrationlistener;
 
 import org.jboss.logging.Logger;
-import org.keycloak.email.DefaultEmailSenderProvider;
+import org.keycloak.email.EmailSenderProvider;
 import org.keycloak.email.EmailException;
 import org.keycloak.events.Event;
 import org.keycloak.events.EventListenerProvider;
@@ -73,11 +73,11 @@ public class AdminNotificationEventListenerProvider implements EventListenerProv
                     "<li>Client: " + event.getClientId() + "</li>" +
                     "</ul>";
 
-            DefaultEmailSenderProvider senderProvider = new DefaultEmailSenderProvider(session);
+            EmailSenderProvider senderProvider = session.getProvider(EmailSenderProvider.class);
 
             usersToNotify.forEach(userToNotify -> {
                 try {
-                    senderProvider.send(session.getContext().getRealm().getSmtpConfig(), userToNotify, "Keycloak - New Registration", emailPlainContent, emailHtmlContent);
+                    senderProvider.send(realm.getSmtpConfig(), userToNotify, "Keycloak - New Registration", emailPlainContent, emailHtmlContent);
                 } catch (EmailException e) {
                     log.warn("Failed send notification to: " + userToNotify.getEmail());
                 }
